@@ -16,7 +16,7 @@ func Execute(){
 
 func init(){
 	rootCmd.AddCommand(addCmd)
-	rootCmd.Addcommand(listCmd)
+	rootCmd.AddCommand(listCmd)
 	rootCmd.AddCommand(doneCmd)
-	rootCmd.AddCommand(deteleCmd)
+	rootCmd.AddCommand(deleteCmd)
 }

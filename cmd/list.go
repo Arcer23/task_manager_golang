@@ -5,7 +5,7 @@ import(
 	"github.com/spf13/cobra"
 )
 
-var listCmd = &cobraCommand{
+var listCmd = &cobra.Command{
 	Use : "list",
 	Short : "list all the tasks" ,
 	Long : " Display all the tasks with their own status (Pending or done)",
@@ -21,7 +21,7 @@ var listCmd = &cobraCommand{
 			if task.Done{
 				status ="Done"
 			}
-			fmt.Println("%d , %s [%s]\n", i+1 task.Description , status)
+			fmt.Printf("%d. , %s [%s]\n", i+1,  task.Description , status)
 		}
-	}
+	},
 }

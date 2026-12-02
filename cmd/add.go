@@ -1,40 +1,37 @@
 package cmd
 
-import(
-	"fmt"
-	"os"
+import (
 	"encoding/json"
+	"fmt"
 	"github.com/spf13/cobra"
+	"os"
 )
 
-type Task struct{
-	Description string 	`json:"description"`
-	Done bool `json:"done"`
+type Task struct {
+	Description string `json:"description"`
+	Done        bool   `json:"done"`
 }
 
 var addCmd = &cobra.Command{
-	Use : "add [task description]",
-	Short : "Add a new task",
-	Long : "Add a new task with a description to your task list",
-	Args : cobra.ExactArgs(1),
-	Run : func(cmd *cobra.Command, args []string){
+	Use:   "add [task description]",
+	Short: "Add a new task",
+	Long:  "Add a new task with a description to your task list",
+	Args:  cobra.ExactArgs(1),
+	Run: func(cmd *cobra.Command, args []string) {
 		description := args[0]
 		tasks := loadTasks()
-		tasks := append(tasks , Task{
-			Description:description , Done : false
-		})
+		tasks = append(tasks, Task{Description: description, Done: false})
 		saveTasks(tasks)
 		fmt.printf("the following tasks have been added successfully : %s \n", description)
 
 	},
-
 }
 
-func loadTasks() []Task{
-	file , err := os.Open("tasks.json")
-	if os.IsNotExist(err){
+func loadTasks() []Task {
+	file, err := os.Open("tasks.json")
+	if os.IsNotExist(err) {
 		return []Task{}
-	}else if err != nil{
+	} else if err != nil {
 		panic(err)
 	}
 	defer file.Close()
@@ -42,10 +39,10 @@ func loadTasks() []Task{
 	var tasks []Task
 	json.NewDecoder(file).Decode(&tasks)
 	return tasks
-} 
+}
 
-func saveTaks(tasks []Task){
-	file , err := os.Create("tasks.json")
+func saveTaks(tasks []Task) {
+	file, err := os.Create("tasks.json")
 	if err != nil {
 		panic(err)
 	}
