@@ -25,7 +25,7 @@ var doneCmd = &cobra.Command{
 		}
 
 		tasks[index-1].Done = true
-		saveTaks(tasks)
+		saveTasks(tasks)
 		fmt.Printf("Tasks %d marked as done \n", index)
 	},
 }

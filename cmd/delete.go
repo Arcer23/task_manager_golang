@@ -26,7 +26,7 @@ var deleteCmd = &cobra.Command{
 	}
 
 	tasks = append(tasks[:index-1], tasks[index:]...)
-	saveTaks(tasks)
+	saveTasks(tasks)
 	fmt.Printf("the given tasks %d have been deleted \n", index)
 	},
 }
